@@ -191,6 +191,8 @@ TrajectoryTrackerNode::timer_callback()
       controls = next_controls.value();
     indicators_on( false, false ); // todo make work for turning
     check_turn_indicator_zones();
+    if (latest_trajectory->label == "Minimum Risk Maneuver")
+      indicators_on(true, true);
 
     if( auto* controller_ptr = std::get_if<controllers::iLQR>( &controller ) )
     {
